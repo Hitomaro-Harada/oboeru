@@ -49,6 +49,10 @@ drop trigger if exists cards_touch on public.cards;
 create trigger cards_touch before insert or update on public.cards
   for each row execute function public.touch_server_updated_at();
 
+-- アプリ（ログインした人）からテーブルを使えるようにする
+grant usage on schema public to authenticated;
+grant select, insert, update, delete on public.decks, public.cards to authenticated;
+
 -- 自分のデータしか読み書きできないようにする
 alter table public.decks enable row level security;
 alter table public.cards enable row level security;
